@@ -1,0 +1,29 @@
+/* LOOPER ZONE THEME v2 (Lime). Use unchanged in every Looper Zone app.
+   1. Lime header with slanted bottom edge: black LZ logo + app name only.
+   2. Black background, lime = done / main action. Nothing else is lime.
+   3. Slanted cells and cut-corner buttons, taken from the logo.
+   4. Font: Chakra Petch. */
+:root{--lime:#d2ff3c;--half:#5f7420;--black:#0c0c0d;--card:#1d1d1f;--line:#3a3a3f;--off:#2c2c30;--text:#f3f3f3;--muted:#b9b9be;--danger:#ff8f85;
+--slant:polygon(18% 0,100% 0,82% 100%,0 100%);--cut:polygon(0 0,100% 0,100% calc(100% - 14px),calc(100% - 14px) 100%,0 100%)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{color-scheme:dark;background:var(--black)}
+body{margin:0;background:var(--black);color:var(--text);font:500 16px/1.4 "Chakra Petch",system-ui,sans-serif}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none;padding:0;touch-action:manipulation}
+h1,h2,p{margin:0}
+:focus-visible{outline:3px solid #fff;outline-offset:-3px}
+.lz-wrap{max-width:900px;margin:0 auto;padding:0 16px}
+.lz-top{background:var(--lime);color:var(--black);padding:calc(14px + env(safe-area-inset-top)) 0 44px;clip-path:polygon(0 0,100% 0,100% calc(100% - 28px),0 100%)}
+.lz-top :focus-visible{outline-color:var(--black)}
+.lz-bar{display:flex;align-items:center;gap:12px}
+.lz-mark{width:36px;height:46px;flex:none}
+.lz-bar h1{flex:1;font-size:21px;font-weight:700}
+.lz-btn{min-height:48px;padding:8px 20px;background:var(--off);font-weight:700;clip-path:var(--cut)}
+.lz-btn.main{background:var(--lime);color:var(--black)}
+.lz-btn.main:focus-visible{outline-color:var(--black)}
+.lz-btn.danger{color:var(--danger)}
+.lz-input{width:100%;min-width:0;height:50px;padding:0 14px;border:2px solid var(--line);border-radius:0;background:var(--black)}
+.lz-input:focus{outline:0;border-color:var(--lime)}
+.lz-dialog{width:min(460px,calc(100% - 24px));max-height:90vh;overflow:auto;border:0;padding:20px;background:var(--card);color:var(--text)}
+.lz-dialog::backdrop{background:#000b}
+.lz-dialog h2{font-size:20px;margin-bottom:14px}

@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Habit Planner</title>
+<meta name="description" content="Free habit planner. No ads, no login, works offline.">
+<meta name="theme-color" content="#0c0c0d">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Habits">
+<!--PWA-->
+<style>/*CSS*/</style></head><body>
+<header class="lz-top"><div class="lz-wrap"><div class="lz-bar">
+<svg class="lz-mark" viewBox="80 95 840 1065" fill="currentColor" role="img" aria-label="LZ logo"><path d="M898 450H417L354 548H641L320 890H406L190 1155 912 733 595 757ZM358 100 188 215 88 726H330L262 886 499 604H250Z"/></svg>
+<h1>Habit Planner</h1><button class="nav" id="menu" aria-label="Settings and backup"><svg viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button></div>
+<p id="sum" aria-live="polite"></p><div id="seg" aria-hidden="true"></div></div></header>
+<main class="lz-wrap" id="view"></main>
+<div id="run" hidden><div><button id="rn" aria-label="Open timer"></button><b id="rt"></b><button class="lz-btn main" id="rs">Stop</button></div></div>
+<nav id="tabs"><div role="tablist"><button role="tab" data-tab="habits">Habits</button><button role="tab" data-tab="todo">To-do</button><button role="tab" data-tab="stats">Stats</button></div></nav>
+<dialog class="lz-dialog" id="dlg"></dialog><div id="toast" role="status"></div>
+<input type="file" id="file" accept=".json,application/json" hidden>
+<script>/*JS*/</script></body></html>
