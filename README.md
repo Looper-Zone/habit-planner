@@ -7,7 +7,8 @@
 1. Create a GitHub repository and upload everything in this folder, including `.github`, to the `main` branch.
 2. Open Actions > Build APK. When it finishes, download `habit-planner-apk`.
 
-## Before public release
-Without a release key, each build is signed with a temporary test key, so a new version will not install over the old one.
-Create one key, keep a safe copy forever, and add these repository secrets: KEYSTORE_BASE64, KEYSTORE_PASSWORD, KEY_ALIAS.
-Never upload the key file to the repository. Raise `versionCode` in `android/app/build.gradle` for every release.
+## Release key
+Run `bash tools/make-key.sh` once (GitHub Codespaces works). Keep `looper-zone-key.jks` and its password safe in two places.
+Repository secrets: `KEYSTORE_BASE64` (text of PASTE-THIS.txt) and `KEYSTORE_PASSWORD`.
+Without them each build uses a temporary test key and must not be published. Never upload the key file to the repository.
+Raise `versionCode` in `android/app/build.gradle` for every release.
