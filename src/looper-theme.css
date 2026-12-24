@@ -1,9 +1,10 @@
-/* LOOPER ZONE THEME v4. Use with cat.js, unchanged, in every Looper Zone app.
+/* LOOPER ZONE THEME v5. Use with cat.js and icons.js, unchanged, in every Looper Zone app.
    1. Six themes, picked by the user in Settings. Black & white is the default. Look: auto, light or dark.
    2. One accent colour at a time. Everything else is a soft shade of it.
    3. Every control has a visible edge or a strong icon in light and dark.
    4. The grey cat wears a hoodie with the LZ logo, in the theme colour.
-   5. Fonts: Fredoka for titles, Nunito for text. */
+   5. Line icons only, no emoji. A ring around the icon shows progress.
+   6. Fonts: Fredoka for titles, Nunito for text. */
 :root{--bg:#121314;--card:#212325;--text:#f3f3f3;--muted:#b6b9bc;--acc:#f3f3f3;--on:#17181a;--ink:#f3f3f3;--idle:#434547;--line:#8b9095;--tint:#4b4c4e;--half:#686a6b;--stage:#3b4048;--danger:#ff9d94}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html{background:var(--bg);scroll-padding-bottom:140px}
@@ -36,9 +37,11 @@ svg.i{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:2.4;stro
 .lz-dialog{width:100%;max-width:520px;max-height:92vh;overflow:auto;margin:auto auto 0;border:0;border-radius:26px 26px 0 0;padding:24px 20px calc(20px + env(safe-area-inset-bottom));background:var(--bg);color:var(--text)}
 .lz-dialog::backdrop{background:#0009}
 .lz-dialog h2{font-size:24px;margin-bottom:16px;overflow-wrap:anywhere}
-.lz-stage{position:relative;height:176px;border-radius:24px;overflow:hidden;background:var(--stage)}
-.lz-stage button{position:absolute;left:50%;bottom:4px;width:172px;height:140px;margin-left:-86px}.lz-stage svg{width:100%;height:100%;overflow:visible;display:block}
-.lz-say{position:absolute;top:9px;left:50%;transform:translateX(-50%);background:var(--card);border-radius:14px;padding:5px 14px;font-size:15px;white-space:nowrap}
+.lz-stage{position:relative;height:136px;border-radius:24px;overflow:hidden;background:var(--stage);display:flex;align-items:center;padding-left:20px}
+.lz-stage p{flex:1;min-width:0;position:relative}.lz-stage p b{display:block;font:500 31px/1.1 Fredoka,Nunito,sans-serif}.lz-stage p span{display:block;margin-top:4px;font-size:16px;line-height:1.25}
+.lz-stage button{flex:none;align-self:flex-end;width:148px;height:126px;margin:0 10px 3px 4px}.lz-stage svg{width:100%;height:100%;overflow:visible;display:block}.lz-stage.nocat{height:92px}
+.lz-ring{position:relative;width:52px;height:52px;flex:none;display:grid;place-items:center;color:var(--ink)}.lz-ring>svg:first-child{position:absolute;inset:0;transform:rotate(-90deg)}
+.lz-ring circle{fill:none;stroke:var(--idle);stroke-width:4.5}.lz-ring .p{stroke:var(--ink);stroke-linecap:round}.lz-ring .i{stroke-width:2}
 .cat{transform-box:fill-box;transform-origin:50% 100%;animation:breathe 2.8s ease-in-out infinite}
 .cat.m2{animation:jump .7s ease-in-out 6,breathe 2.8s ease-in-out 4.2s infinite}
 .squish .cat{animation:squish .45s,breathe 2.8s ease-in-out .45s infinite}.squish .cat.m2{animation:squish .45s,jump .7s ease-in-out .45s 6,breathe 2.8s ease-in-out 4.7s infinite}
