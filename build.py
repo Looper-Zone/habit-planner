@@ -1,6 +1,6 @@
 import base64,pathlib as P,sys
 r=P.Path(__file__).parent;s=r/'src'
-ff=''.join("@font-face{font-family:'Chakra Petch';font-weight:%d;font-display:swap;src:url(data:font/woff2;base64,%s)}\n"%(w,base64.b64encode((s/f'chakra-{w}.woff2').read_bytes()).decode()) for w in(500,700))
+ff=''.join("@font-face{font-family:'Figtree';font-weight:%d;font-display:swap;src:url(data:font/woff2;base64,%s)}\n"%(w,base64.b64encode((s/f'figtree-{w}.woff2').read_bytes()).decode()) for w in(500,700))
 h=(s/'index.html').read_text().replace('/*CSS*/',ff+(s/'looper-theme.css').read_text()+(s/'app.css').read_text()).replace('/*JS*/',(s/'app.js').read_text())
 (r/'preview.html').write_text(h.replace('<!--PWA-->',''))
 (r/'web/index.html').write_text(h.replace('<!--PWA-->','<link rel="manifest" href="manifest.json"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-180.png">'))

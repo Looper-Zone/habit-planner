@@ -1,6 +1,7 @@
 <resources>
-  <color name="lime">#D2FF3C</color><color name="black">#0C0C0D</color><color name="bar">#1D1D1F</color>
-  <style name="App" parent="android:Theme.Material.NoActionBar">
-    <item name="android:windowBackground">@color/black</item><item name="android:statusBarColor">@color/black</item><item name="android:navigationBarColor">@color/bar</item><item name="android:colorAccent">@color/lime</item>
+  <color name="icon">#121314</color><color name="bg">#F3F4F1</color><color name="bar">#FFFFFF</color><color name="accent">#4D6600</color>
+  <style name="App" parent="android:Theme.Material.Light.NoActionBar">
+    <item name="android:windowBackground">@color/bg</item><item name="android:statusBarColor">@color/bg</item><item name="android:navigationBarColor">@color/bar</item><item name="android:colorAccent">@color/accent</item>
+    <item name="android:windowLightStatusBar">true</item><item name="android:windowLightNavigationBar" xmlns:tools="http://schemas.android.com/tools" tools:targetApi="27">true</item>
   </style>
 </resources>

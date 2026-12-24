@@ -3,17 +3,19 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Habit Planner</title>
 <meta name="description" content="Free habit planner. No ads, no login, works offline.">
-<meta name="theme-color" content="#0c0c0d">
+<meta name="theme-color" media="(prefers-color-scheme:light)" content="#f3f4f1"><meta name="theme-color" media="(prefers-color-scheme:dark)" content="#121314">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Habits">
 <!--PWA-->
 <style>/*CSS*/</style></head><body>
-<header class="lz-top"><div class="lz-wrap"><div class="lz-bar">
-<svg class="lz-mark" viewBox="80 95 840 1065" fill="currentColor" role="img" aria-label="LZ logo"><path d="M898 450H417L354 548H641L320 890H406L190 1155 912 733 595 757ZM358 100 188 215 88 726H330L262 886 499 604H250Z"/></svg>
-<h1>Habit Planner</h1><button class="nav" id="menu" aria-label="Settings and backup"><svg viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button></div>
-<p id="sum" aria-live="polite"></p><div id="seg" aria-hidden="true"></div></div></header>
+<header class="lz-wrap"><div class="top"><h1 id="ttl"></h1><button class="lz-icon" id="menu" aria-label="Settings"><svg class="i" viewBox="0 0 24 24"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="3"/><circle cx="8" cy="17" r="3"/></svg></button></div>
+<p id="sum" aria-live="polite"></p><div class="lz-bar" id="pbar"><i id="seg"></i></div></header>
 <main class="lz-wrap" id="view"></main>
 <div id="run" hidden><div><button id="rn" aria-label="Open timer"></button><b id="rt"></b><button class="lz-btn main" id="rs">Stop</button></div></div>
-<nav id="tabs"><div role="tablist"><button role="tab" data-tab="habits">Habits</button><button role="tab" data-tab="todo">To-do</button><button role="tab" data-tab="stats">Stats</button></div></nav>
+<nav id="tabs"><div>
+<button data-tab="today"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/></svg>Today</button>
+<button data-tab="month"><svg class="i" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Month</button>
+<button data-tab="stats"><svg class="i" viewBox="0 0 24 24"><path d="M5 20v-7M12 20V5M19 20v-10"/></svg>Stats</button>
+<button id="new"><svg class="i" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>Add</button></div></nav>
 <dialog class="lz-dialog" id="dlg"></dialog><div id="toast" role="status"></div>
 <input type="file" id="file" accept=".json,application/json" hidden>
 <script>/*JS*/</script></body></html>
