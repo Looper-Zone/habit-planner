@@ -1,6 +1,6 @@
 const $=s=>document.querySelector(s),KEY='lz-habit-planner',D=['S','M','T','W','T','F','S'],DN=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
 const M=['January','February','March','April','May','June','July','August','September','October','November','December'];
-const app=window.Android,view=$('#view'),dlg=$('#dlg');
+const SITE='https://looper-zone.github.io/',app=window.Android,view=$('#view'),dlg=$('#dlg');
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const key=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
 const date=k=>{const[y,m,d]=k.split('-').map(Number);return new Date(y,m-1,d)};
@@ -156,7 +156,7 @@ function vSettings(){return`<h2 class="sec">Theme</h2><div class="themes">${Obje
   <h2 class="sec">Reminders</h2><label class="lz-card set"><span>Evening check<small>Only if something is left that day</small></span><input type="checkbox" class="lz-switch" id="eo" ${S.set.eve?'checked':''}></label>
   <label class="lz-card set" ${S.set.eve?'':'hidden'} id="ew"><span style="flex:none">Time</span><input class="lz-input" id="et" type="time" value="${S.set.eve||'20:00'}"></label>${NOTE}
   <h2 class="sec">Backup</h2><p class="note" style="margin:0 2px 10px">Your data stays only on this phone. Save a backup before you change phones. Restoring replaces everything now in the app.</p><div class="act"><button class="lz-btn main" id="bs">Save backup</button><button class="lz-btn" id="br">Restore</button></div>
-  <h2 class="sec">About</h2><div class="lz-card set" style="cursor:default">${LOGO}<span>Made by Looper Zone<small>Free, no ads, no login. Version 2.1</small></span></div>`}
+  <h2 class="sec">About</h2><div class="lz-card set" style="cursor:default">${LOGO}<span>Made by Looper Zone<small>Free, no ads, no login. Version 2.2</small></span></div><a class="lz-card set site" href="${SITE}" ${app?'':'target="_blank" rel="noopener"'}><span>Visit our website<small>${SITE.replace(/^https:\/\/|\/$/g,'')}</small></span>${ic('M7 17L17 7M9 7h8v8')}</a>`}
 function bindSettings(){
   $('#cn').oninput=e=>{S.set.cat=e.target.value.trim();save()};$('#cs').onchange=e=>{S.set.show=e.target.checked;save()};
   $('#eo').onchange=$('#et').onchange=()=>{const on=$('#eo').checked;S.set.eve=on?$('#et').value||'20:00':'';$('#ew').hidden=!on;save();if(on)ask()};
@@ -186,7 +186,7 @@ function timer(h,k){const now=k===today(),id=h.id+'|'+k,on=()=>S.timer&&S.timer.
 function edit(h){
   const n=h||{name:'',icon:'star',part:'',days:[0,1,2,3,4,5,6],target:1,unit:'',time:'',kind:'check'};let kind=n.kind,ico=n.icon,part=n.part,own=!!h;
   openD(`<h2>${h?'Edit habit':'New habit'}</h2><form id="hf"><div class="f"><label for="hn">Name</label><div class="row"><button type="button" class="em" id="eb" aria-label="Choose icon" aria-expanded="false"></button><input class="lz-input" id="hn" maxlength="60" value="${esc(n.name)}" placeholder="Drink water, study..." autocomplete="off"></div><div class="lz-card" id="eg" hidden>${Object.keys(ICONS).map(e=>`<button type="button" data-e="${e}" aria-label="${ICONS[e][0]}">${icon(e)}</button>`).join('')}</div></div>
-  <div class="f"><p>When</p><div class="lz-seg" id="ps">${PARTS.map(([k,l])=>`<button type="button" data-part="${k}" aria-pressed="${k===part}" style="font-size:15px">${l}</button>`).join('')}</div></div>
+  <div class="f"><p>When</p><div class="lz-seg" id="ps">${PARTS.map(([k,l])=>`<button type="button" data-part="${k}" aria-pressed="${k===part}" style="font-size:13px">${l}</button>`).join('')}</div></div>
   <div class="f"><p>Track by</p><div class="lz-seg">${[['check','Tick'],['count','Count'],['time','Timer']].map(([k,l])=>`<button type="button" data-kind="${k}">${l}</button>`).join('')}</div></div>
   <div class="f row" id="gr"><div style="flex:1"><label for="hg" id="gl"></label><input class="lz-input" id="hg" type="number" inputmode="numeric" min="1" max="9999" value="${n.kind==='check'?'':n.target}"></div><div style="flex:1" id="ub"><label for="hu">Unit (optional)</label><input class="lz-input" id="hu" maxlength="16" placeholder="glasses, pages" value="${esc(n.unit)}"></div></div>
   <div class="f"><p>Days</p><div class="days">${D.map((d,i)=>`<button type="button" data-day="${i}" aria-label="${DN[i]}" aria-pressed="${n.days.includes(i)}">${d}</button>`).join('')}</div></div>

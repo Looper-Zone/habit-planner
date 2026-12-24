@@ -31,7 +31,13 @@ public class MainActivity extends Activity {
     web.getSettings().setDomStorageEnabled(true);
     web.addJavascriptInterface(new Bridge(), "Android");
     web.setWebViewClient(new WebViewClient() {
-      @Override public boolean shouldOverrideUrlLoading(WebView v, WebResourceRequest r) { return true; }
+      @Override public boolean shouldOverrideUrlLoading(WebView v, WebResourceRequest r) {
+        Uri u = r.getUrl();
+        if (r.hasGesture() && "https".equals(u.getScheme()) && !u.toString().startsWith(HOME)) {
+          try { startActivity(new Intent(Intent.ACTION_VIEW, u)); } catch (Exception e) { Toast.makeText(MainActivity.this, "No browser found", Toast.LENGTH_LONG).show(); }
+        }
+        return true;
+      }
       @Override public WebResourceResponse shouldInterceptRequest(WebView v, WebResourceRequest r) {
         if (HOME.equals(r.getUrl().toString())) {
           try { return new WebResourceResponse("text/html", "utf-8", getAssets().open("index.html")); } catch (IOException ignored) { }
