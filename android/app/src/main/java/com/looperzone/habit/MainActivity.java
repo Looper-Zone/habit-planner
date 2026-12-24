@@ -3,9 +3,11 @@ package com.looperzone.habit;
 import android.Manifest;
 import android.app.Activity;
 import android.content.Intent;
+import android.graphics.Color;
 import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
+import android.view.View;
 import android.webkit.*;
 import android.widget.Toast;
 import java.io.ByteArrayInputStream;
@@ -72,6 +74,17 @@ public class MainActivity extends Activity {
 
   private class Bridge {
     @JavascriptInterface public void setReminders(String json) { Reminder.store(getApplicationContext(), json); }
+    @JavascriptInterface public void setBars(String page, String bar, boolean light) {
+      runOnUiThread(() -> {
+        try {
+          getWindow().setStatusBarColor(Color.parseColor(page));
+          getWindow().setNavigationBarColor(Color.parseColor(bar));
+          web.setBackgroundColor(Color.parseColor(page));
+        } catch (IllegalArgumentException e) { return; }
+        int flags = View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR | View.SYSTEM_UI_FLAG_LIGHT_NAVIGATION_BAR;
+        getWindow().getDecorView().setSystemUiVisibility(light ? flags : 0);
+      });
+    }
     @JavascriptInterface public void askNotify() {
       if (Build.VERSION.SDK_INT >= 33) runOnUiThread(() -> requestPermissions(new String[]{Manifest.permission.POST_NOTIFICATIONS}, 3));
     }

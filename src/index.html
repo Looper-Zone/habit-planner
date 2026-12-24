@@ -2,19 +2,18 @@
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Habit Planner</title>
-<meta name="description" content="Free habit planner. No ads, no login, works offline.">
-<meta name="theme-color" media="(prefers-color-scheme:light)" content="#f3f4f1"><meta name="theme-color" media="(prefers-color-scheme:dark)" content="#121314">
+<meta name="description" content="Free habit planner with a cat. No ads, no login, works offline.">
+<meta name="theme-color" content="#121314">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Habits">
 <!--PWA-->
 <style>/*CSS*/</style></head><body>
-<header class="lz-wrap"><div class="top"><h1 id="ttl"></h1><button class="lz-icon" id="menu" aria-label="Settings"><svg class="i" viewBox="0 0 24 24"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="3"/><circle cx="8" cy="17" r="3"/></svg></button></div>
-<p id="sum" aria-live="polite"></p><div class="lz-bar" id="pbar"><i id="seg"></i></div></header>
+<header class="lz-wrap"><div class="top"><button class="lz-icon" id="back" aria-label="Back" hidden><svg class="i" viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button><div><h1 id="ttl"></h1><p id="sum" aria-live="polite"></p></div><button class="lz-icon" id="menu" aria-label="Settings"><svg class="i" viewBox="0 0 24 24"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="3"/><circle cx="8" cy="17" r="3"/></svg></button></div></header>
 <main class="lz-wrap" id="view"></main>
 <div id="run" hidden><div><button id="rn" aria-label="Open timer"></button><b id="rt"></b><button class="lz-btn main" id="rs">Stop</button></div></div>
 <nav id="tabs"><div>
-<button data-tab="today"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/></svg>Today</button>
-<button data-tab="month"><svg class="i" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Month</button>
-<button data-tab="stats"><svg class="i" viewBox="0 0 24 24"><path d="M5 20v-7M12 20V5M19 20v-10"/></svg>Stats</button>
+<button data-tab="habits"><svg class="i" viewBox="0 0 24 24"><path d="M4 11a8 8 0 0 1 14-4l2 2M20 4v5h-5M20 13a8 8 0 0 1-14 4l-2-2M4 20v-5h5"/></svg>Habits</button>
+<button data-tab="tasks"><svg class="i" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M8 12l3 3 5-6"/></svg>Tasks</button>
+<button data-tab="progress"><svg class="i" viewBox="0 0 24 24"><path d="M5 20v-7M12 20V5M19 20v-10"/></svg>Progress</button>
 <button id="new"><svg class="i" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>Add</button></div></nav>
 <dialog class="lz-dialog" id="dlg"></dialog><div id="toast" role="status"></div>
 <input type="file" id="file" accept=".json,application/json" hidden>
