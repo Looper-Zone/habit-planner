@@ -23,9 +23,9 @@ jobs:
           if [ -n "$KEYSTORE_FILE" ] && ! grep -q "CN=Looper Zone" signer.txt; then echo "Not signed with the Looper Zone key"; exit 1; fi
       - uses: actions/upload-artifact@v4
         with: { name: habit-planner-apk, path: habit-planner.apk }
-      # A new version is published as a pre-release for testing. Mark it as the latest release to make it public.
+      # Publishing is a decision for the owner: open Actions > Build APK > Run workflow. An ordinary push only builds.
       - name: Put a signed build on the releases page
-        if: github.ref == 'refs/heads/main'
+        if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main'
         env: { GH_TOKEN: '${{ github.token }}' }
         run: |
           [ -n "$KEYSTORE_FILE" ] || { echo "No release key, nothing published"; exit 0; }
