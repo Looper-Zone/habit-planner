@@ -7,7 +7,7 @@ const date=k=>{const[y,m,d]=k.split('-').map(Number);return new Date(y,m-1,d)};
 const add=(k,n)=>{const d=date(k);d.setDate(d.getDate()+n);return key(d)};
 const today=()=>key(new Date()),uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
 const ic=d=>`<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg>`,TICK=ic('M5 13l5 5L20 7'),L=ic('M15 5l-7 7 7 7'),R=ic('M9 5l7 7-7 7'),PLUS=ic('M12 5v14M5 12h14'),MINUS=ic('M5 12h14'),PLAY='<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7z" fill="currentColor"/></svg>',STOP='<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="7" width="10" height="10" rx="1" fill="currentColor"/></svg>',STAR=ic('M12 3.500l2.600 5.400 5.900.8-4.300 4.100 1 5.900-5.200-2.800-5.200 2.800 1-5.900L3.500 9.700l5.900-.8z'),MOON=ic('M19.500 14A8 8 0 1 1 10 4.500 6.500 6.500 0 0 0 19.500 14z'),LOCK=ic('M6 11h12v9H6zM8.500 11V8a3.500 3.500 0 0 1 7 0v3'),LOGO=`<svg viewBox="80 95 840 1065" fill="currentColor" aria-hidden="true"><path d="${LZ}"/></svg>`;
-const EMPTY=()=>({v:2,habits:[],log:{},rest:{},todos:[],timer:null,set:{eve:'20:00',theme:'bw',look:'auto',cat:'Loopy',show:true,wear:'',best:0}});
+const EMPTY=()=>({v:2,habits:[],log:{},rest:{},todos:[],timer:null,set:{eve:'20:00',theme:'bw',look:'light',mark:1,cat:'Loopy',show:true,wear:'',best:0}});
 const NOTE=app?'':'<p class="note" style="margin:6px 2px 10px">Notifications come only in the Android app.</p>';
 let S=EMPTY(),tab='habits',ym=today().slice(0,7),tday=today(),seen=today();
 
@@ -15,7 +15,7 @@ function clean(o){
   if(!o||!Array.isArray(o.habits)||!Array.isArray(o.todos))throw 0;
   const isK=k=>/^\d{4}-\d\d-\d\d$/.test(k),out=EMPTY(),isT=t=>/^\d\d:\d\d$/.test(t);
   if(o.set&&(o.set.eve===''||isT(o.set.eve)))out.set.eve=o.set.eve;
-  const q=o.set||{};if(THEMES[q.theme])out.set.theme=q.theme;if(['auto','light','dark'].includes(q.look))out.set.look=q.look;if(typeof q.cat==='string')out.set.cat=q.cat.slice(0,14);if(q.show===false)out.set.show=false;if(+q.best>0)out.set.best=Math.min(9999,Math.floor(+q.best));if(['cap','glasses','phones','crown'].includes(q.wear))out.set.wear=q.wear;
+  const q=o.set||{};if(THEMES[q.theme])out.set.theme=q.theme;if(q.look==='light'||q.look==='dark'||(q.look==='auto'&&q.mark))out.set.look=q.look;/* before 'mark', auto was the default and not a choice; the default is light now */if(typeof q.cat==='string')out.set.cat=q.cat.slice(0,14);if(q.show===false)out.set.show=false;if(+q.best>0)out.set.best=Math.min(9999,Math.floor(+q.best));if(['cap','glasses','phones','crown'].includes(q.wear))out.set.wear=q.wear;
   for(const h of o.habits){if(!h||!h.id||!h.name)continue;const id=String(h.id).replace(/[^\w-]/g,'');
     const days=Array.isArray(h.days)?h.days.filter(d=>d>=0&&d<7&&Number.isInteger(d)):[];
     out.habits.push({id,name:String(h.name).slice(0,60),icon:ICONS[h.icon]?h.icon:OLD[h.emoji]||guess(String(h.name)),part:['am','pm','nt'].includes(h.part)?h.part:'',kind:['check','count','time'].includes(h.kind)?h.kind:+h.target>1?'count':'check',days:days.length?days:[0,1,2,3,4,5,6],target:Math.min(9999,Math.max(1,Math.round(+h.target)||1)),unit:String(h.unit||'').slice(0,16),time:/^\d\d:\d\d$/.test(h.time)?h.time:'',created:isK(h.created)?h.created:today()});
@@ -150,13 +150,13 @@ function vProgress(){
 
 /* ---------- Settings ---------- */
 function vSettings(){return`<h2 class="sec">Theme</h2><div class="themes">${Object.entries(THEMES).map(([k,x])=>`<button class="lz-card" data-theme="${k}" aria-pressed="${k===S.set.theme}"><i style="background:${k==='bw'?'linear-gradient(90deg,#17181a 50%,#fff 50%)':x[7]};color:${x[9]}">${k===S.set.theme&&k!=='bw'?TICK:''}</i>${x[0]}</button>`).join('')}</div>
-  <h2 class="sec">Look</h2><div class="lz-seg">${[['auto','Same as phone'],['light','Light'],['dark','Dark']].map(([k,l])=>`<button data-look="${k}" aria-pressed="${k===S.set.look}">${l}</button>`).join('')}</div>
+  <h2 class="sec">Look</h2><div class="lz-seg">${[['light','Light'],['dark','Dark'],['auto','Same as phone']].map(([k,l])=>`<button data-look="${k}" aria-pressed="${k===S.set.look}">${l}</button>`).join('')}</div>
   <h2 class="sec">Your cat</h2><label class="lz-card set"><span style="flex:none">Name</span><input class="lz-input" id="cn" maxlength="14" value="${esc(S.set.cat)}" autocomplete="off"></label>
   <label class="lz-card set"><span>Show the cat</span><input type="checkbox" class="lz-switch" id="cs" ${S.set.show?'checked':''}></label>
   <h2 class="sec">Reminders</h2><label class="lz-card set"><span>Evening check<small>Only if something is left that day</small></span><input type="checkbox" class="lz-switch" id="eo" ${S.set.eve?'checked':''}></label>
-  <label class="lz-card set" ${S.set.eve?'':'hidden'} id="ew"><span style="flex:none">Time</span><input class="lz-input" id="et" type="time" value="${S.set.eve||'20:00'}"></label>${NOTE}
+  <label class="lz-card set" ${S.set.eve?'':'hidden'} id="ew"><span style="flex:none">Time</span>${WHEN.time('et',S.set.eve||'20:00','Evening check')}</label>${NOTE}
   <h2 class="sec">Backup</h2><p class="note" style="margin:0 2px 10px">Your data stays only on this phone. Save a backup before you change phones. Restoring replaces everything now in the app.</p><div class="act"><button class="lz-btn main" id="bs">Save backup</button><button class="lz-btn" id="br">Restore</button></div>
-  <h2 class="sec">About</h2><div class="lz-card set" style="cursor:default">${LOGO}<span>Made by Looper Zone<small>Free, no ads, no login. Version 2.2</small></span></div><a class="lz-card set site" href="${SITE}" ${app?'':'target="_blank" rel="noopener"'}><span>Visit our website<small>${SITE.replace(/^https:\/\/|\/$/g,'')}</small></span>${ic('M7 17L17 7M9 7h8v8')}</a>`}
+  <h2 class="sec">About</h2><div class="lz-card set" style="cursor:default">${LOGO}<span>Made by Looper Zone<small>Free, no ads, no login. Version 2.3</small></span></div><a class="lz-card set site" href="${SITE}" ${app?'':'target="_blank" rel="noopener"'}><span>Visit our website<small>${SITE.replace(/^https:\/\/|\/$/g,'')}</small></span>${ic('M7 17L17 7M9 7h8v8')}</a>`}
 function bindSettings(){
   $('#cn').oninput=e=>{S.set.cat=e.target.value.trim();save()};$('#cs').onchange=e=>{S.set.show=e.target.checked;save()};
   $('#eo').onchange=$('#et').onchange=()=>{const on=$('#eo').checked;S.set.eve=on?$('#et').value||'20:00':'';$('#ew').hidden=!on;save();if(on)ask()};
@@ -190,7 +190,7 @@ function edit(h){
   <div class="f"><p>Track by</p><div class="lz-seg">${[['check','Tick'],['count','Count'],['time','Timer']].map(([k,l])=>`<button type="button" data-kind="${k}">${l}</button>`).join('')}</div></div>
   <div class="f row" id="gr"><div style="flex:1"><label for="hg" id="gl"></label><input class="lz-input" id="hg" type="number" inputmode="numeric" min="1" max="9999" value="${n.kind==='check'?'':n.target}"></div><div style="flex:1" id="ub"><label for="hu">Unit (optional)</label><input class="lz-input" id="hu" maxlength="16" placeholder="glasses, pages" value="${esc(n.unit)}"></div></div>
   <div class="f"><p>Days</p><div class="days">${D.map((d,i)=>`<button type="button" data-day="${i}" aria-label="${DN[i]}" aria-pressed="${n.days.includes(i)}">${d}</button>`).join('')}</div></div>
-  <div class="f"><label for="ht">Reminder (optional)</label><input class="lz-input" id="ht" type="time" value="${n.time}">${NOTE}</div>
+  <div class="f"><label for="ht-b">Reminder (optional)</label>${WHEN.time('ht',n.time,'Reminder',{none:'No reminder'})}${NOTE}</div>
   <p class="err" id="he" role="alert"></p><div class="act">${h?'<button type="button" class="lz-btn danger" id="hd">Delete</button>':''}${h&&S.habits.indexOf(h)?'<button type="button" class="lz-btn" id="hu1">Move up</button>':''}<button type="button" class="lz-btn" data-close>Cancel</button><button class="lz-btn main">Save</button></div></form>`);
   const all=q=>dlg.querySelectorAll(q),mark=(q,f)=>all(q).forEach(b=>b.setAttribute('aria-pressed',f(b.dataset)));
   const setE=e=>{ico=e;$('#eb').innerHTML=icon(e);mark('[data-e]',d=>d.e===e)};setE(ico);
@@ -213,7 +213,7 @@ function edit(h){
     S.habits=S.habits.filter(x=>x!==h);delete S.log[h.id];delete S.rest[h.id];if(S.timer&&S.timer.id===h.id)S.timer=null;save();dlg.close();render()}}
 function task(x){const n=x||{text:'',date:today(),time:'',star:0,items:[]};let items=n.items.map(i=>({...i}));
   openD(`<h2>${x?'Edit task':'New task'}</h2><form id="xf"><div class="f"><label for="xt">Task</label><input class="lz-input" id="xt" maxlength="200" value="${esc(n.text)}" placeholder="Pay a bill, call someone..." autocomplete="off"></div>
-  <div class="f row"><div style="flex:1;min-width:0"><label for="xd">Day</label><input class="lz-input" id="xd" type="date" value="${n.date}"></div><div style="flex:1;min-width:0"><label for="xc">Remind at</label><input class="lz-input" id="xc" type="time" value="${n.time}"></div></div>${NOTE}
+  <div class="f row"><div style="flex:1;min-width:0"><label for="xd-b">Day</label>${WHEN.date('xd',n.date,'Day')}</div><div style="flex:1;min-width:0"><label for="xc-b">Remind at</label>${WHEN.time('xc',n.time,'Remind at',{none:'No reminder'})}</div></div>${NOTE}
   <label class="lz-card set"><span>Important<small>Shows at the top with a star</small></span><input type="checkbox" class="lz-switch" id="xs" ${n.star?'checked':''}></label>
   <div class="f"><label for="xi">Checklist (optional)</label><div id="xl"></div><div class="row"><input class="lz-input" id="xi" maxlength="100" placeholder="Milk, rice, soap..." autocomplete="off" enterkeyhint="enter"><button type="button" class="lz-icon go" id="xa" aria-label="Add item">${PLUS}</button></div></div>
   <p class="err" id="xe" role="alert"></p><div class="act">${x?'<button type="button" class="lz-btn danger" id="xx">Delete</button>':''}<button type="button" class="lz-btn" data-close>Cancel</button><button class="lz-btn main">Save</button></div></form>`);
@@ -260,7 +260,7 @@ $('#tabs').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.id==
 $('#menu').onclick=()=>go('settings');$('#back').onclick=()=>{tab=prev;render();scrollTo(0,0)};
 $('#rs').onclick=()=>{stopT();if(dlg.open)dlg.close();checkBest();render()};
 $('#rn').onclick=()=>{const T=S.timer,h=T&&S.habits.find(x=>x.id===T.id);if(h)timer(h,T.key)};
-window.lzBack=()=>{if(dlg.open){dlg.close();return true}if(tab==='settings'){tab=prev;render();return true}if(tab!=='habits'||tday!==today()){go('habits');return true}return false};
+window.lzBack=()=>{if(WHEN.close())return true;if(dlg.open){dlg.close();return true}if(tab==='settings'){tab=prev;render();return true}if(tab!=='habits'||tday!==today()){go('habits');return true}return false};
 document.addEventListener('visibilitychange',()=>{if(document.hidden)return;beat();if(seen!==today()){seen=tday=today();ym=seen.slice(0,7);save();if(tab!=='settings')render()}});
 try{const r=localStorage.getItem(KEY);if(r)S=clean(JSON.parse(r))}catch(e){}
 paint();checkBest();render();save();
