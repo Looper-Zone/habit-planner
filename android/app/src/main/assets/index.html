@@ -122,6 +122,7 @@ nav button{flex:1;height:52px;font-size:12.5px;color:var(--muted);display:grid;p
 .h{padding-left:12px}.st{align-items:center}
 .st small b{white-space:nowrap}
 .site{text-decoration:none;color:inherit}.set.site>svg{width:22px;height:22px}
+.up{display:flex;align-items:center;gap:6px;padding:10px 4px 10px 16px;margin-top:12px}.up span{flex:1;line-height:1.3}.up small{display:block;color:var(--muted);font-size:13px}.up a{text-decoration:none;display:grid;place-items:center;min-height:44px}
 </style></head><body>
 <header class="lz-wrap"><div class="top"><button class="lz-icon" id="back" aria-label="Back" hidden><svg class="i" viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button><div><h1 id="ttl"></h1><p id="sum" aria-live="polite"></p></div><button class="lz-icon" id="menu" aria-label="Settings"><svg class="i" viewBox="0 0 24 24"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="3"/><circle cx="8" cy="17" r="3"/></svg></button></div></header>
 <main class="lz-wrap" id="view"></main>
@@ -201,7 +202,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-when]');if
 return{time:field('time'),date:field('date'),set,close}})();
 const $=s=>document.querySelector(s),KEY='lz-habit-planner',D=['S','M','T','W','T','F','S'],DN=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
 const M=['January','February','March','April','May','June','July','August','September','October','November','December'];
-const SITE='https://looper-zone.github.io/',app=window.Android,view=$('#view'),dlg=$('#dlg');
+const VERSION='2.4',SITE='https://looper-zone.github.io/',app=window.Android,view=$('#view'),dlg=$('#dlg');
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const key=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
 const date=k=>{const[y,m,d]=k.split('-').map(Number);return new Date(y,m-1,d)};
@@ -216,7 +217,7 @@ function clean(o){
   if(!o||!Array.isArray(o.habits)||!Array.isArray(o.todos))throw 0;
   const isK=k=>/^\d{4}-\d\d-\d\d$/.test(k),out=EMPTY(),isT=t=>/^\d\d:\d\d$/.test(t);
   if(o.set&&(o.set.eve===''||isT(o.set.eve)))out.set.eve=o.set.eve;
-  const q=o.set||{};if(THEMES[q.theme])out.set.theme=q.theme;if(q.look==='light'||q.look==='dark'||(q.look==='auto'&&q.mark))out.set.look=q.look;/* before 'mark', auto was the default and not a choice; the default is light now */if(typeof q.cat==='string')out.set.cat=q.cat.slice(0,14);if(q.show===false)out.set.show=false;if(+q.best>0)out.set.best=Math.min(9999,Math.floor(+q.best));if(['cap','glasses','phones','crown'].includes(q.wear))out.set.wear=q.wear;
+  const q=o.set||{};if(THEMES[q.theme])out.set.theme=q.theme;if(q.look==='light'||q.look==='dark'||(q.look==='auto'&&q.mark))out.set.look=q.look;/* before 'mark', auto was the default and not a choice; the default is light now */if(typeof q.cat==='string')out.set.cat=q.cat.slice(0,14);if(q.show===false)out.set.show=false;if(isK(q.upd)||q.upd==='off')out.set.upd=q.upd;if(+q.best>0)out.set.best=Math.min(9999,Math.floor(+q.best));if(['cap','glasses','phones','crown'].includes(q.wear))out.set.wear=q.wear;
   for(const h of o.habits){if(!h||!h.id||!h.name)continue;const id=String(h.id).replace(/[^\w-]/g,'');
     const days=Array.isArray(h.days)?h.days.filter(d=>d>=0&&d<7&&Number.isInteger(d)):[];
     out.habits.push({id,name:String(h.name).slice(0,60),icon:ICONS[h.icon]?h.icon:OLD[h.emoji]||guess(String(h.name)),part:['am','pm','nt'].includes(h.part)?h.part:'',kind:['check','count','time'].includes(h.kind)?h.kind:+h.target>1?'count':'check',days:days.length?days:[0,1,2,3,4,5,6],target:Math.min(9999,Math.max(1,Math.round(+h.target)||1)),unit:String(h.unit||'').slice(0,16),time:/^\d\d:\d\d$/.test(h.time)?h.time:'',created:isK(h.created)?h.created:today()});
@@ -317,7 +318,7 @@ function vHabits(){
   const [big,text]=!S.habits.length?['Hi!',S.set.show?`I'm ${catName()}`:"Let's start"]:k>t?[some(a.length,'habit'),'Coming up']:!a.length?['Rest day',S.set.show?'Zzz...':'Enjoy it']:[`${n} of ${a.length}`,left===0?'All done! Party time!':!n&&k===t&&S.set.show?'Zzz... wake me with a habit':`${left} more to go!`];
   const week=weekOf(k).map((d,i)=>{const q=S.habits.filter(h=>act(h,d)),full=d<=t&&q.length&&q.every(h=>done(h,d));return`<button class="day ${d===k?'sel':''} ${d===t?'now':''} ${full?'full':''}" data-day="${d}" aria-label="${DN[i]} ${+d.slice(8)}${full?', all done':''}" ${d===k?'aria-current="date"':''}>${D[i]}<b>${+d.slice(8)}</b></button>`}).join('');
   const groups=[PARTS[1],PARTS[2],PARTS[3],PARTS[0]].map(([p,l])=>[l,hs.filter(h=>h.part===p)]).filter(g=>g[1].length);
-  return stage(mood,big,text)+`<div class="week"><button class="lz-icon" data-d="-7" aria-label="Previous week">${L}</button>${week}<button class="lz-icon" data-d="7" aria-label="Next week">${R}</button></div>
+  return stage(mood,big,text)+upCard()+`<div class="week"><button class="lz-icon" data-d="-7" aria-label="Previous week">${L}</button>${week}<button class="lz-icon" data-d="7" aria-label="Next week">${R}</button></div>
   ${k!==t?`<button class="lz-btn wide" data-day="${t}">Back to today</button>`:''}
   ${!S.habits.length?`<div class="empty"><h2>Pick your first habit</h2><p>Tap one to add it. You can change it later.</p><div class="chips">${QUICK.map((q,i)=>`<button class="lz-card" data-quick="${i}">${tile(q.icon)}<span>${q.name}<small>${q.d}</small></span>${PLUS}</button>`).join('')}</div></div>`
   :groups.map(([l,x])=>`<h2 class="sec sm">${l}</h2>${x.map(card).join('')}`).join('')||'<p class="note" style="margin-top:18px">No habits on this day.</p>'}`}
@@ -357,8 +358,11 @@ function vSettings(){return`<h2 class="sec">Theme</h2><div class="themes">${Obje
   <h2 class="sec">Reminders</h2><label class="lz-card set"><span>Evening check<small>Only if something is left that day</small></span><input type="checkbox" class="lz-switch" id="eo" ${S.set.eve?'checked':''}></label>
   <label class="lz-card set" ${S.set.eve?'':'hidden'} id="ew"><span style="flex:none">Time</span>${WHEN.time('et',S.set.eve||'20:00','Evening check')}</label>${NOTE}
   <h2 class="sec">Backup</h2><p class="note" style="margin:0 2px 10px">Your data stays only on this phone. Save a backup before you change phones. Restoring replaces everything now in the app.</p><div class="act"><button class="lz-btn main" id="bs">Save backup</button><button class="lz-btn" id="br">Restore</button></div>
-  <h2 class="sec">About</h2><div class="lz-card set" style="cursor:default">${LOGO}<span>Made by Looper Zone<small>Free, no ads, no login. Version 2.3</small></span></div><a class="lz-card set site" href="${SITE}" ${app?'':'target="_blank" rel="noopener"'}><span>Visit our website<small>${SITE.replace(/^https:\/\/|\/$/g,'')}</small></span>${ic('M7 17L17 7M9 7h8v8')}</a>`}
+  <h2 class="sec">About</h2><div class="lz-card set" style="cursor:default">${LOGO}<span>Made by Looper Zone<small>Free, no ads, no login. Version ${VERSION}</small></span></div><a class="lz-card set site" href="${SITE}" ${app?'':'target="_blank" rel="noopener"'}><span>Visit our website<small>${SITE.replace(/^https:\/\/|\/$/g,'')}</small></span>${ic('M7 17L17 7M9 7h8v8')}</a>${app?`<a class="lz-card set site" href="${upURL()}"><span>Check for a new version<small>Opens our website</small></span>${ic('M7 17L17 7M9 7h8v8')}</a><label class="lz-card set"><span>Remind me to check<small>Every 2 months</small></span><input type="checkbox" class="lz-switch" id="uo" ${S.set.upd==='off'?'':'checked'}></label>`:''}`}
+/* the Android app has no internet, so it cannot know about a new version: the website can tell */
+const upURL=()=>SITE+'habit-planner/?v='+VERSION,upCard=()=>app&&S.set.upd&&S.set.upd<=today()?`<div class="lz-card up"><span><b>Is there a new version?</b><small>Your habits stay as they are</small></span><a class="lz-btn main" href="${upURL()}" data-upx>Check</a><button class="lz-icon" data-upx aria-label="Not now">${ic('M6 6l12 12M18 6L6 18')}</button></div>`:'';
 function bindSettings(){
+  if($('#uo'))$('#uo').onchange=e=>{S.set.upd=e.target.checked?add(today(),60):'off';save()};
   $('#cn').oninput=e=>{S.set.cat=e.target.value.trim();save()};$('#cs').onchange=e=>{S.set.show=e.target.checked;save()};
   $('#eo').onchange=$('#et').onchange=()=>{const on=$('#eo').checked;S.set.eve=on?$('#et').value||'20:00':'';$('#ew').hidden=!on;save();if(on)ask()};
   $('#br').onclick=()=>$('#file').click();
@@ -435,7 +439,7 @@ function press(h){const k=tday,t=today(),was=done(h,k);if(k>t)return;if(rest(h,k
   else if(h.kind==='count'){if(was)return counter(h,k);setVal(h,k,raw(h,k)+1)}
   else{const run=S.timer&&S.timer.id===h.id&&S.timer.key===k;if(run)stopT();else if(k!==t||was)return timer(h,k);else{startT(h);speak('Focus time! I will wait.')}}
   buzz();if(h.kind==='time'){squish=true;checkBest();render()}else after(h,k,was)}
-view.onclick=e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset,H=id=>S.habits.find(x=>x.id===id),X=id=>S.todos.find(x=>x.id===id);
+view.onclick=e=>{if(e.target.closest('[data-upx]')){S.set.upd=add(today(),60);save();setTimeout(render,300);return}const b=e.target.closest('button');if(!b)return;const d=b.dataset,H=id=>S.habits.find(x=>x.id===id),X=id=>S.todos.find(x=>x.id===id);
   if(d.go)press(H(d.go));
   else if(d.open){const h=H(d.open);tday>today()||h.kind==='check'?sheet(h,tday):h.kind==='time'?timer(h,tday):counter(h,tday)}
   else if('cat'in d){squish=true;speak(pick(['Purrr...','Hehe, that tickles!',`I'm ${catName()}!`,'Meow! Keep going!']));buzz();render()}
@@ -464,7 +468,7 @@ $('#rn').onclick=()=>{const T=S.timer,h=T&&S.habits.find(x=>x.id===T.id);if(h)ti
 window.lzBack=()=>{if(WHEN.close())return true;if(dlg.open){dlg.close();return true}if(tab==='settings'){tab=prev;render();return true}if(tab!=='habits'||tday!==today()){go('habits');return true}return false};
 document.addEventListener('visibilitychange',()=>{if(document.hidden)return;beat();if(seen!==today()){seen=tday=today();ym=seen.slice(0,7);save();if(tab!=='settings')render()}});
 try{const r=localStorage.getItem(KEY);if(r)S=clean(JSON.parse(r))}catch(e){}
-paint();checkBest();render();save();
+if(!S.set.upd)S.set.upd=add(today(),60);paint();checkBest();render();save();
 if(!app&&'serviceWorker'in navigator&&document.querySelector('link[rel=manifest]'))navigator.serviceWorker.register('sw.js').catch(()=>{});
 /* Looper Zone: on a computer, offers to install the web app (Chrome and Edge: one click, Safari: Add to Dock). Shared by all apps, needs nothing else.
    Not shown in the Android app, on phones, once installed, or after the person closes it. */
