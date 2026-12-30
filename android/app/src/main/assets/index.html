@@ -202,7 +202,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-when]');if
 return{time:field('time'),date:field('date'),set,close}})();
 const $=s=>document.querySelector(s),KEY='lz-habit-planner',D=['S','M','T','W','T','F','S'],DN=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
 const M=['January','February','March','April','May','June','July','August','September','October','November','December'];
-const VERSION='2.4',SITE='https://looper-zone.github.io/',app=window.Android,view=$('#view'),dlg=$('#dlg');
+const VERSION='2.5',SITE='https://looper-zone.github.io/',app=window.Android,view=$('#view'),dlg=$('#dlg');
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const key=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
 const date=k=>{const[y,m,d]=k.split('-').map(Number);return new Date(y,m-1,d)};
@@ -232,7 +232,7 @@ const at=(k,t)=>{const d=date(k),[h,m]=t.split(':');d.setHours(+h,+m,0,0);return
 const some=(n,w)=>n+' '+w+(n===1?'':'s');
 function alarms(){const t=today(),now=Date.now(),out=S.habits.filter(h=>h.time).map(h=>({id:h.id,name:h.name,text:'Time for your habit',time:h.time,days:h.days,done:done(h,t)||rest(h,t)?t:''}));
   S.todos.filter(x=>!x.done&&x.time&&at(x.date,x.time)>now).slice(0,100).forEach(x=>out.push({id:'t_'+x.id,name:x.text,text:'This task is not done yet',at:at(x.date,x.time)}));
-  if(S.set.eve)for(let n=0;n<7;n++){const k=add(t,n),a=S.habits.filter(h=>act(h,k)&&!done(h,k)).length,b=S.todos.filter(x=>x.date===k&&!x.done).length;
+  if(S.set.eve)for(let n=0;n<31;n++){const k=add(t,n),a=S.habits.filter(h=>act(h,k)&&!done(h,k)).length,b=S.todos.filter(x=>x.date===k&&!x.done).length;
     if((a||b)&&at(k,S.set.eve)>now)out.push({id:'eve_'+n,name:S.set.show?catName()+' says hi!':'Still to do today',text:[a?some(a,'habit'):'',b?some(b,'task'):''].filter(Boolean).join(' and ')+' left today',at:at(k,S.set.eve)})}
   const T=S.timer,h=T&&S.habits.find(x=>x.id===T.id);
   if(h){const g=Math.round(T.start+(h.target-raw(h,T.key))*6e4);if(g>now)out.push({id:'timer',name:h.name,text:'Goal reached: '+fmt(h.target),at:g})}
@@ -368,7 +368,8 @@ function bindSettings(){
   $('#br').onclick=()=>$('#file').click();
   $('#bs').onclick=()=>{const n='habit-planner-'+today()+'.json',t=JSON.stringify({...S,timer:null});if(app&&app.saveFile)return app.saveFile(n,t);
     const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([t],{type:'application/json'}));a.download=n;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),9e3)}}
-$('#file').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;try{S=clean(JSON.parse(await f.text()));save();paint();render();toast('Backup restored')}catch(_){toast('That file is not a Habit Planner backup.')}};
+$('#file').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;let n;try{n=clean(JSON.parse(await f.text()))}catch(_){return toast('That file is not a Habit Planner backup.')}
+  S=n;save();paint();render();toast('Backup restored');/* a new phone has not been asked yet */if(alarms().length)ask()};
 
 /* ---------- sheets ---------- */
 function openD(html){dlg.innerHTML=html;if(!dlg.open)dlg.showModal();dlg.scrollTop=0}
